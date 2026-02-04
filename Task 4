@@ -1,0 +1,98 @@
+#include <iostream>
+using namespace std;
+
+class ATM
+{
+private:
+    double balance;
+
+public:
+	
+    ATM(double initialBalance)
+    {
+        balance = initialBalance;
+    }
+
+    void checkBalance()
+    {
+        cout << "\nYour current balance is: Rs. " << balance << endl;
+    }
+
+    void deposit(double amount)
+    {
+        if (amount > 0)
+        {
+            balance += amount;
+            cout << "\nAmount deposited successfully." << endl;
+        }
+        else
+        {
+            cout << "\nInvalid deposit amount." << endl;
+        }
+    }
+
+    void withdraw(double amount)
+    {
+        if (amount > 0 && amount <= balance)
+        {
+            balance -= amount;
+            cout << "\nPlease collect your cash." << endl;
+        }
+        else if (amount > balance)
+        {
+            cout << "\nInsufficient balance." << endl;
+        }
+        else
+        {
+            cout << "\nInvalid withdrawal amount." << endl;
+        }
+    }
+};
+
+int main()
+{
+    ATM atm(1000);   
+    int choice;
+    double amount;
+
+    cout << "===== ATM Simulation =====" << endl;
+
+    do
+    {
+        cout << "\n1. Check Balance";
+        cout << "\n2. Deposit Money";
+        cout << "\n3. Withdraw Money";
+        cout << "\n4. Exit";
+        cout << "\n\nEnter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+        case 1:
+            atm.checkBalance();
+            break;
+
+        case 2:
+            cout << "Enter amount to deposit: ";
+            cin >> amount;
+            atm.deposit(amount);
+            break;
+
+        case 3:
+            cout << "Enter amount to withdraw: ";
+            cin >> amount;
+            atm.withdraw(amount);
+            break;
+
+        case 4:
+            cout << "\nThank you for using the ATM. Goodbye!" << endl;
+            break;
+
+        default:
+            cout << "\nInvalid choice. Please try again." << endl;
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
